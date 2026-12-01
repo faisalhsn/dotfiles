@@ -1,0 +1,10 @@
+"modules-right": [
+        "backlight",
+        "pulseaudio",
+        "cpu",
+        "memory",
+        "network",
+        "battery",
+        "tray",
+        "group/group-power"
+    ],

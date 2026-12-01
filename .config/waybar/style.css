@@ -1,0 +1,76 @@
+* {
+    font-family: monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #1c1c1c;
+    color: #d0d0d0;
+    border-bottom: 1px solid #303030;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #8a8a8a;
+}
+
+#workspaces button.focused {
+    background-color: #2e2e2e;
+    color: #f0f0f0;
+}
+
+#workspaces button.urgent {
+    background-color: #4a2c2c;
+    color: #f0f0f0;
+}
+
+#mode,
+#clock,
+#memory,
+#network,
+#battery,
+#custom-power,
+#custom-reboot,
+#custom-lock,
+#custom-quit {
+    padding: 0 8px;
+    background-color: #252525;
+    color: #d0d0d0;
+}
+
+#custom-reboot,
+#custom-lock,
+#custom-quit {
+    margin-right: 6px;
+    background-color: #2a2a2a;
+}
+
+#custom-reboot:hover,
+#custom-lock:hover,
+#custom-quit:hover {
+    background-color: #3a3a3a;
+}
+
+#battery.warning {
+    background-color: #3a3222;
+    color: #e6d5b8;
+}
+
+#battery.critical {
+    background-color: #4a2525;
+    color: #f2c6c6;
+}
+
+#custom-power {
+    background-color: #2e2e2e;
+    color: #e0e0e0;
+    font-weight: bold;
+}
+
+#custom-power:hover {
+    background-color: #3d3d3d;
+}

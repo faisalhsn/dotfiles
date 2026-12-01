@@ -1,0 +1,90 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 8,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "memory",
+        "network",
+        "battery",
+        "group/group-power"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}"
+    },
+
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "RAM {used:0.1f}G"
+    },
+
+    "network": {
+        "format-wifi": "WIFI {essid} ({signalStrength}%)",
+        "format-ethernet": "ETH {ifname}",
+        "format-disconnected": "NET OFF",
+        "tooltip-format": "{ipaddr}/{cidr}",
+        "on-click": "foot --app-id=nmtui nmtui-connect"
+    },
+
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 25,
+            "critical": 12
+        },
+        "format": "BAT {capacity}%",
+        "format-charging": "CHG {capacity}%",
+        "format-plugged": "AC {capacity}%"
+    },
+
+    "group/group-power": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "not-power",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/power",
+            "custom/quit",
+            "custom/lock",
+            "custom/reboot"
+        ]
+    },
+    "custom/quit": {
+        "format": "EXIT",
+        "tooltip": false,
+        "on-click": "swaymsg exit"
+    },
+    "custom/lock": {
+        "format": "LOCK",
+        "tooltip": false,
+        "on-click": "swaylock -f -c 1e1e1e"
+    },
+    "custom/reboot": {
+        "format": "REBOOT",
+        "tooltip": false,
+        "on-click": "systemctl reboot"
+    },
+    "custom/power": {
+        "format": "PWR",
+        "tooltip": false,
+        "on-click": "systemctl poweroff"
+    }
+}
