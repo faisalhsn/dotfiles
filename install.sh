@@ -2,8 +2,13 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+THEME_REPO="https://github.com/faisalhsn/sddm-wired-theme.git"
+THEME_DEST="/usr/share/sddm/themes/sddm-wired-theme"
 
 PACKAGES=(
+  # Base & Git
+  git
+
   # Wayland WM & Bar
   sway
   swaybg
@@ -53,11 +58,14 @@ for dir in "$DOTFILES_DIR/.config"/*; do
   echo "  Linked ~/.config/$name -> $dir"
 done
 
-echo "[3/4] Installing SDDM theme and Sway session config..."
-if [ -d "$DOTFILES_DIR/system/sddm-themes/sddm-wired-theme" ]; then
-  sudo mkdir -p /usr/share/sddm/themes
-  sudo cp -r "$DOTFILES_DIR/system/sddm-themes/sddm-wired-theme" /usr/share/sddm/themes/
-fi
+echo "[3/4] Pulling sddm-wired-theme from GitHub and writing SDDM session config..."
+TMP_THEME="$(mktemp -d)"
+trap 'rm -rf "$TMP_THEME"' EXIT
+git clone --depth 1 "$THEME_REPO" "$TMP_THEME/sddm-wired-theme"
+rm -rf "$TMP_THEME/sddm-wired-theme/.git"
+sudo mkdir -p /usr/share/sddm/themes
+sudo rm -rf "$THEME_DEST"
+sudo mv "$TMP_THEME/sddm-wired-theme" "$THEME_DEST"
 
 if [ -f "$DOTFILES_DIR/system/sddm.conf.d/10-sway-session.conf" ]; then
   sudo mkdir -p /etc/sddm.conf.d

@@ -243,7 +243,6 @@ exec waybar
 workspace_layout stacking
 
 # Wallpaper via swaybg
-output * bg ~/Pictures/wife/GNTDOH.jpg fill
 
 # --- Laptop Hardware & Media Keybinds ---
 
@@ -282,3 +281,4 @@ bindsym $mod+c exec cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decod
 # Save to ~/Pictures AND copy to clipboard (so cliphist catches it):
 bindsym Print exec grim - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
 bindsym $mod+Print exec grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
+output * bg ~/dotfiles/img/walp.jpg fill
