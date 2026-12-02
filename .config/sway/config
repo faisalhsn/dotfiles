@@ -282,3 +282,10 @@ bindsym $mod+c exec cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decod
 bindsym Print exec grim - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
 bindsym $mod+Print exec grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
 output * bg ~/dotfiles/img/walp.jpg fill
+
+# Display off after 5 min, suspend after 15 min
+exec swayidle -w \
+timeout 300 'swaymsg "output * power off"' \
+resume 'swaymsg "output * power on"' \
+timeout 900 'systemctl suspend' \
+before-sleep 'swaylock -f -c 000000'
