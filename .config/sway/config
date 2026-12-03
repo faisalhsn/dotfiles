@@ -39,7 +39,6 @@ include /etc/sway/config-vars.d/*
 #
 # Example configuration:
 #
-# exec swayidle -w \
 #          timeout 300 'swaylock -f -c 000000' \
 #          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
 #          before-sleep 'swaylock -f -c 000000'
@@ -240,7 +239,7 @@ bindsym $mod+r mode "resize"
 #
 include /etc/sway/config.d/*
 exec waybar
-workspace_layout stacking
+workspace_layout tabbed
 
 # Wallpaper via swaybg
 
@@ -283,9 +282,8 @@ bindsym Print exec grim - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
 bindsym $mod+Print exec grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
 output * bg ~/dotfiles/img/walp.jpg fill
 
-# Display off after 5 min, suspend after 15 min
+# Display off after 5 min, lock screen before suspend (including lid close)
 exec swayidle -w \
-timeout 300 'swaymsg "output * power off"' \
-resume 'swaymsg "output * power on"' \
-timeout 900 'systemctl suspend' \
-before-sleep 'swaylock -f -c 000000'
+  timeout 300 'swaymsg "output * power off"' \
+  resume 'swaymsg "output * power on"' \
+  before-sleep 'swaylock -f -c 000000'

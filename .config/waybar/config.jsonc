@@ -14,6 +14,7 @@
     "modules-right": [
         "memory",
         "network",
+        "power-profiles-daemon",
         "battery",
         "group/group-power"
     ],
@@ -42,6 +43,18 @@
         "on-click": "foot --app-id=nmtui nmtui-connect"
     },
 
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "BAL",
+            "performance": "PRF",
+            "balanced": "BAL",
+            "power-saver": "SAV"
+        }
+    },
+
     "battery": {
         "interval": 10,
         "states": {
@@ -50,7 +63,8 @@
         },
         "format": "BAT {capacity}%",
         "format-charging": "CHG {capacity}%",
-        "format-plugged": "AC {capacity}%"
+        "format-plugged": "AC {capacity}%",
+        "format-not-charging": "AC {capacity}%"
     },
 
     "group/group-power": {

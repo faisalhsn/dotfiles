@@ -12,15 +12,18 @@ PACKAGES=(
   # Wayland WM & Bar
   sway
   swaybg
+  swayidle
+  swaylock
   waybar
   fuzzel
   foot
 
-  # Audio & Brightness
+  # Audio, Brightness & Power Profiles
   pipewire
   pipewire-pulse
   wireplumber
   brightnessctl
+  power-profiles-daemon
 
   # Screenshots, Image Viewer & Clipboard
   grim
@@ -58,7 +61,7 @@ for dir in "$DOTFILES_DIR/.config"/*; do
   echo "  Linked ~/.config/$name -> $dir"
 done
 
-echo "[3/4] Pulling sddm-wired-theme from GitHub and writing SDDM session config..."
+echo "[3/4] Pulling sddm-wired-theme and applying system configs..."
 TMP_THEME="$(mktemp -d)"
 trap 'rm -rf "$TMP_THEME"' EXIT
 git clone --depth 1 "$THEME_REPO" "$TMP_THEME/sddm-wired-theme"
@@ -72,11 +75,24 @@ if [ -f "$DOTFILES_DIR/system/sddm.conf.d/10-sway-session.conf" ]; then
   sudo cp "$DOTFILES_DIR/system/sddm.conf.d/10-sway-session.conf" /etc/sddm.conf.d/
 fi
 
+if [ -f "$DOTFILES_DIR/system/logind.conf.d/lid-suspend.conf" ]; then
+  sudo mkdir -p /etc/systemd/logind.conf.d
+  sudo cp "$DOTFILES_DIR/system/logind.conf.d/lid-suspend.conf" /etc/systemd/logind.conf.d/
+fi
+
+if [ -f "$DOTFILES_DIR/system/udev.rules.d/99-power-profile.rules" ]; then
+  sudo mkdir -p /etc/udev/rules.d
+  sudo cp "$DOTFILES_DIR/system/udev.rules.d/99-power-profile.rules" /etc/udev/rules.d/
+  sudo udevadm control --reload-rules
+fi
+
 if [ -f "$DOTFILES_DIR/system/systemd/battery-charge-threshold.service" ]; then
   sudo cp "$DOTFILES_DIR/system/systemd/battery-charge-threshold.service" /etc/systemd/system/
   sudo systemctl daemon-reload
   sudo systemctl enable battery-charge-threshold.service
 fi
+
+sudo systemctl enable power-profiles-daemon.service
 
 echo "[4/4] Enabling SDDM and creating ~/Pictures..."
 mkdir -p "$HOME/Pictures"
